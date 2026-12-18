@@ -318,7 +318,7 @@ function createAppServer() {
 function start() {
   const app = createAppServer();
   app.listen(PORT, HOST, () => {
-    console.log(`Minecraft Server Hub: http://${HOST}:${PORT}`);
+    console.log(`Revo Minecraft Server Hub: http://${HOST}:${PORT}`);
     console.log(`Sistema: ${os.platform()} · Java Edition`);
   });
 

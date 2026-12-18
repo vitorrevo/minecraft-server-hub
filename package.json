@@ -1,5 +1,5 @@
 {
-  "name": "minecraft-server-hub",
+  "name": "revo-minecraft-server-hub",
   "version": "0.1.1",
   "private": true,
   "description": "Painel local para iniciar e controlar um servidor Minecraft Java.",

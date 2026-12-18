@@ -1,6 +1,6 @@
-# Minecraft Server Hub
+# Revo Minecraft Server Hub
 
-Painel local de código aberto para iniciar e controlar um servidor **Minecraft Java Edition** no seu computador. A interface tem tema preto e roxo e é servida por `public/index.html`; o executor Node.js em `agent/` controla o processo Java localmente.
+Painel local de código aberto para iniciar e controlar um servidor **Minecraft Java Edition** no seu computador. A interface Revo tem tema preto e roxo e é servida por `public/index.html`; o executor Node.js em `agent/` controla o processo Java localmente.
 
 > Esta versão inicial é um painel local, não um diretório público de servidores. O controle fica restrito a `127.0.0.1` e não envia os arquivos do mundo para a internet.
 
