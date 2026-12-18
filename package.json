@@ -1,0 +1,13 @@
+{
+  "name": "minecraft-server-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Painel local para iniciar e controlar um servidor Minecraft Java.",
+  "scripts": {
+    "start": "node agent/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

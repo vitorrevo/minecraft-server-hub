@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09080d">
+    <meta name="description" content="Painel local para iniciar e controlar seu servidor Minecraft Java.">
+    <title>Obsidian — Minecraft Server Hub</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Obsidian início">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>OBSIDIAN<span class="brand-sub">SERVER HUB</span></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◈</span> Visão geral</a>
+        <a class="nav-item" href="#settings"><span class="nav-icon">⚙</span> Configurações</a>
+        <div class="sidebar-footer">
+          <span class="connection-dot"></span>
+          <span>Executor local</span>
+          <span class="connection-state" id="connection-state">Conectando</span>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb">Workspace <span>/</span> <strong>Visão geral</strong></div>
+          <span class="local-badge"><span class="connection-dot"></span> PAINEL LOCAL</span>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">MINECRAFT JAVA EDITION</p>
+            <h1>Seu mundo, <span>suas regras.</span></h1>
+            <p class="intro">Gerencie seu servidor local em um só lugar.</p>
+          </div>
+          <div class="version-chip"><span class="chip-dot"></span> VERSÃO INICIAL</div>
+        </section>
+
+        <section class="status-card">
+          <div class="status-main">
+            <div class="server-icon" aria-hidden="true"><span>✦</span></div>
+            <div>
+              <p class="eyebrow">STATUS DO SERVIDOR</p>
+              <h2 id="server-status">Verificando...</h2>
+              <p class="muted" id="server-status-detail">Conferindo o executor local.</p>
+            </div>
+          </div>
+          <div class="status-actions">
+            <button class="button button-secondary" id="refresh-button" type="button">Atualizar</button>
+            <button class="button button-primary" id="start-button" type="button" disabled>
+              <span aria-hidden="true">▶</span> Iniciar servidor
+            </button>
+            <button class="button button-danger" id="stop-button" type="button" hidden>
+              Parar servidor
+            </button>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel settings-panel" id="settings">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">CONFIGURAÇÃO</p>
+                <h2>Conexão e servidor</h2>
+              </div>
+              <span class="panel-index">01</span>
+            </div>
+            <form id="settings-form">
+              <label for="server-directory">Pasta do servidor</label>
+              <input id="server-directory" name="serverDirectory" type="text" required
+                placeholder="/caminho/para/meu-servidor" autocomplete="off">
+              <span class="field-help">Coloque o arquivo oficial do servidor nessa pasta com o nome <code>server.jar</code>.</span>
+
+              <div class="field-row">
+                <div class="field-grow">
+                  <label for="server-address">IP ou domínio para compartilhar</label>
+                  <input id="server-address" name="address" type="text" maxlength="253"
+                    placeholder="ex.: jogar.exemplo.com" autocomplete="off">
+                </div>
+                <div class="port-field">
+                  <label for="server-port">Porta</label>
+                  <input id="server-port" name="port" type="number" min="1" max="65535" value="25565" required>
+                </div>
+              </div>
+              <span class="field-help">O endereço é para compartilhar; deixe o campo server-ip do Minecraft em branco.</span>
+
+              <label class="eula-check">
+                <input id="accept-eula" type="checkbox">
+                <span>Li e aceito a <a href="https://www.minecraft.net/eula" target="_blank" rel="noopener noreferrer">EULA do Minecraft</a>.</span>
+              </label>
+
+              <div class="form-footer">
+                <span class="form-message" id="form-message" role="status"></span>
+                <button class="button button-secondary" type="submit">Salvar configuração</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel address-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">PARA SEUS JOGADORES</p>
+                <h2>Endereço do servidor</h2>
+              </div>
+              <span class="panel-index">02</span>
+            </div>
+            <p class="muted">Compartilhe este endereço depois de iniciar o servidor.</p>
+            <div class="address-box">
+              <span class="address-icon" aria-hidden="true">⌁</span>
+              <span class="address-value" id="share-address">Configure o endereço acima</span>
+              <button class="icon-button" id="copy-button" type="button" aria-label="Copiar endereço" title="Copiar endereço" disabled>▢</button>
+            </div>
+            <div class="notice">
+              <span class="notice-icon" aria-hidden="true">i</span>
+              <p>Para conexões de fora da sua rede, configure o encaminhamento da porta no roteador e libere-a no firewall. O painel não altera essas configurações.</p>
+            </div>
+            <div class="security-note">
+              <span class="security-icon" aria-hidden="true">◆</span>
+              <p><strong>Controle somente local</strong><br>Este painel fica acessível apenas neste computador.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel logs-panel">
+          <div class="panel-heading logs-heading">
+            <div>
+              <p class="eyebrow">SAÍDA DO PROCESSO</p>
+              <h2>Console</h2>
+            </div>
+            <span class="log-count" id="log-count">0 linhas</span>
+          </div>
+          <pre class="console" id="console-output" aria-live="polite">A saída do servidor aparecerá aqui quando ele iniciar.</pre>
+        </section>
+
+        <footer class="footer">
+          <span>OBSIDIAN <span class="footer-dot">·</span> MINECRAFT SERVER HUB</span>
+          <span>O servidor e os arquivos do mundo permanecem no seu computador.</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
