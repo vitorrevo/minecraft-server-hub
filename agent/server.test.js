@@ -51,3 +51,9 @@ test("requires server.jar inside the configured server folder", (t) => {
   fs.writeFileSync(path.join(directory, "server.jar"), "placeholder");
   assert.equal(verifyServerFiles(directory), fs.realpathSync(directory));
 });
+
+test("loads the stylesheet and application script with page-relative URLs", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.match(html, /href=["']\.\/styles\.css["']/);
+  assert.match(html, /src=["']\.\/app\.js["']/);
+});

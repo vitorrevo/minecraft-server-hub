@@ -44,4 +44,4 @@ npm test
 npm start
 ```
 
-Versão: `0.1.0`.
+Versão: `0.1.1`.
